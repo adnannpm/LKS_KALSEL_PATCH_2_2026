@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lintas Indonesia — Peta Rute</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="routes.js" defer></script>
+  <script src="map.js" defer></script>
+</head>
+<body>
+  <aside>
+    <header><p>Perencana perjalanan</p><h1>Lintas Indonesia</h1></header>
+    <h2>Cari rute</h2>
+    <form id="search">
+      <label for="from">Dari</label>
+      <input id="from" list="locations" placeholder="Nama titik asal" required>
+      <label for="to">Ke</label>
+      <input id="to" list="locations" placeholder="Nama titik tujuan" required>
+      <datalist id="locations"></datalist>
+      <label for="sort">Urutkan</label>
+      <select id="sort"><option value="time">Tercepat</option><option value="cost">Termurah</option></select>
+      <button id="find" disabled>Cari rute</button>
+    </form>
+    <div id="results" aria-live="polite"></div>
+    <ul class="legend" aria-label="Moda transportasi">
+      <li style="--line: #33e339">Kereta</li><li style="--line: #a83be8">Bus</li><li style="--line: #000">Pesawat</li>
+    </ul>
+  </aside>
+  <main>
+    <svg id="map" tabindex="0" aria-label="Peta interaktif Indonesia">
+      <image href="indonesia.svg" width="1040" height="460" pointer-events="none"></image>
+      <g id="links"></g>
+      <g id="pins"></g>
+    </svg>
+    <p id="hint" role="status">Klik dua kali pada peta untuk menambah titik.</p>
+    <nav aria-label="Kontrol peta">
+      <button id="add" type="button">Tambah titik</button>
+      <button id="zoom-in" type="button" aria-label="Perbesar">+</button>
+      <button id="zoom-out" type="button" aria-label="Perkecil">−</button>
+      <button id="reset" type="button">Reset</button>
+    </nav>
+    <small class="credit">Natural Earth</small>
+  </main>
+  <dialog id="editor">
+    <form id="editor-form">
+      <h2 id="editor-title"></h2>
+      <fieldset id="point-fields">
+        <label for="name">Nama lokasi</label>
+        <input id="name" maxlength="40">
+      </fieldset>
+      <fieldset id="link-fields">
+        <label for="mode">Transportasi</label>
+        <select id="mode"></select>
+        <label for="distance">Jarak (km)</label>
+        <input id="distance" type="number" step="any" min="0.01" max="1000000">
+      </fieldset>
+      <footer><button type="button" id="cancel">Batal</button><button>Simpan</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>
